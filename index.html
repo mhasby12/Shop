@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HasbyShop - Top Up Game Termurah & Terpercaya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff6b00;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: -30px auto 40px;
+            padding: 0 20px;
+        }
+
+        /* Games Section */
+        .games-section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .game-item {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            overflow: hidden;
+        }
+
+        .game-item:hover {
+            border-color: #ff6b00;
+            box-shadow: 0 4px 12px rgba(255, 107, 0, 0.2);
+        }
+
+        .game-item.selected {
+            border-color: #ff6b00;
+            background: #fff5f0;
+        }
+
+        .game-image {
+            width: 100%;
+            height: 120px;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .game-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .game-name {
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b00;
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        /* Nominal Section */
+        .nominal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .nominal-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nominal-card:hover {
+            border-color: #ff6b00;
+            background: #fffbf7;
+        }
+
+        .nominal-card.selected {
+            border-color: #ff6b00;
+            background: #fff5f0;
+            border-width: 2px;
+        }
+
+        .nominal-card.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #ff6b00;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .nominal-amount {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .nominal-price {
+            color: #ff6b00;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Payment Section */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .payment-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .payment-card:hover {
+            border-color: #ff6b00;
+            background: #fffbf7;
+        }
+
+        .payment-card.selected {
+            border-color: #ff6b00;
+            background: #fff5f0;
+            border-width: 2px;
+        }
+
+        .payment-icon img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+
+        .payment-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .summary-row.total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff6b00;
+            padding-top: 12px;
+            border-top: 2px solid #e0e0e0;
+            margin-top: 12px;
+        }
+
+        /* Button */
+        .btn-buy {
+            width: 100%;
+            padding: 16px;
+            background: #ff6b00;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-buy:hover {
+            background: #e55f00;
+        }
+
+        .btn-buy:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            max-width: 400px;
+            margin: 20px;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #4caf50;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scaleUp 0.5s ease;
+        }
+
+        @keyframes scaleUp {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .success-checkmark::after {
+            content: "✓";
+            font-size: 50px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .modal h2 {
+            color: #4caf50;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .modal-details {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .modal-detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .modal-detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-detail-label {
+            color: #666;
+        }
+
+        .modal-detail-value {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .btn-close {
+            padding: 12px 40px;
+            background: #ff6b00;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-close:hover {
+            background: #e55f00;
+        }
+
+        /* PIN Modal */
+        .pin-input {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .pin-digit {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        .pin-digit:focus {
+            outline: none;
+            border-color: #ff6b00;
+        }
+
+        .error-text {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">HasbyShop</div>
+            <div class="nav-links">
+                <a href="#">Beranda</a>
+                <a href="#">Voucher</a>
+                <a href="#">Bantuan</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>Top Up Game Favorit Kamu</h1>
+        <p>Cepat, Mudah, dan Terpercaya</p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Games Section -->
+        <div class="games-section">
+            <div class="section-title">
+                <span>Game</span> Pilih Game
+            </div>
+            <div class="games-grid" id="gamesGrid">
+                <div class="game-item" data-game="freefire">
+                    <div class="game-image">
+                        <img src="ff.jpg" alt="Free Fire">
+                    </div>
+                    <div class="game-name">Free Fire</div>
+                </div>
+                <div class="game-item" data-game="mobilelegend">
+                    <div class="game-image">
+                        <img src="ml.jpg" alt="Mobile Legends">
+                    </div>
+                    <div class="game-name">Mobile Legends</div>
+                </div>
+                <div class="game-item" data-game="fcmobile">
+                    <div class="game-image">
+                        <img src="fc.jpg" alt="FC Mobile">
+                    </div>
+                    <div class="game-name">FC Mobile</div>
+                </div>
+                <div class="game-item" data-game="pubg">
+                    <div class="game-image">
+                        <img src="pubg.jpg" alt="PUBG Mobile">
+                    </div>
+                    <div class="game-name">PUBG Mobile</div>
+                </div>
+                <div class="game-item" data-game="honorofking">
+                    <div class="game-image">
+                        <img src="hok.jpg" alt="Honor of Kings">
+                    </div>
+                    <div class="game-name">Honor of Kings</div>
+                </div>
+                <div class="game-item" data-game="bloodstrike">
+                    <div class="game-image">
+                        <img src="bs.jpg" alt="Blood Strike">
+                    </div>
+                    <div class="game-name">Blood Strike</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <div class="section-title">
+                <span>User</span> Masukkan Data Akun
+            </div>
+            <div class="form-group">
+                <label for="userId">User ID / Username</label>
+                <input type="text" id="userId" placeholder="Masukkan User ID atau Username">
+                <div class="helper-text">Pastikan User ID yang Anda masukkan benar</div>
+            </div>
+        </div>
+
+        <!-- Nominal Section -->
+        <div class="form-section">
+            <div class="section-title">
+                <span>Diamond</span> Pilih Nominal
+            </div>
+            <div class="nominal-grid" id="nominalGrid">
+                <div class="nominal-card" data-nominal="50000" data-diamonds="500">
+                    <div class="nominal-amount">500 Diamonds</div>
+                    <div class="nominal-price">Rp 50.000</div>
+                </div>
+                <div class="nominal-card" data-nominal="100000" data-diamonds="1000">
+                    <div class="nominal-amount">1.000 Diamonds</div>
+                    <div class="nominal-price">Rp 100.000</div>
+                </div>
+                <div class="nominal-card" data-nominal="200000" data-diamonds="2000">
+                    <div class="nominal-amount">2.000 Diamonds</div>
+                    <div class="nominal-price">Rp 200.000</div>
+                </div>
+                <div class="nominal-card" data-nominal="500000" data-diamonds="5000">
+                    <div class="nominal-amount">5.000 Diamonds</div>
+                    <div class="nominal-price">Rp 500.000</div>
+                </div>
+                <div class="nominal-card" data-nominal="1000000" data-diamonds="10000">
+                    <div class="nominal-amount">10.000 Diamonds</div>
+                    <div class="nominal-price">Rp 1.000.000</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="form-section">
+            <div class="section-title">
+                <span>Payment</span> Pilih Pembayaran
+            </div>
+            <div class="payment-grid" id="paymentGrid">
+                <div class="payment-card" data-payment="dana">
+                    <div class="payment-icon">
+                        <img src="logo-dana.png" alt="DANA">
+                    </div>
+                    <div class="payment-name">DANA</div>
+                </div>
+                <div class="payment-card" data-payment="ovo">
+                    <div class="payment-icon">
+                        <img src="logo-ovo.png" alt="OVO">
+                    </div>
+                    <div class="payment-name">OVO</div>
+                </div>
+                <div class="payment-card" data-payment="gopay">
+                    <div class="payment-icon">
+                        <img src="logo-gopay.png" alt="GoPay">
+                    </div>
+                    <div class="payment-name">GoPay</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="summary-section">
+            <div class="section-title">Rincian Pembelian</div>
+            <div class="summary-row">
+                <span>Game:</span>
+                <span id="summaryGame">-</span>
+            </div>
+            <div class="summary-row">
+                <span>Nominal:</span>
+                <span id="summaryNominal">-</span>
+            </div>
+            <div class="summary-row">
+                <span>Metode Pembayaran:</span>
+                <span id="summaryPayment">-</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total Pembayaran:</span>
+                <span id="summaryTotal">Rp 0</span>
+            </div>
+            <button class="btn-buy" id="btnBuy" disabled>Beli Sekarang</button>
+        </div>
+    </div>
+
+    <!-- PIN Modal -->
+    <div class="modal" id="pinModal">
+        <div class="modal-content">
+            <h2>Masukkan PIN Keamanan</h2>
+            <p>Masukkan PIN 6 digit untuk melanjutkan</p>
+            <div class="pin-input">
+                <input type="password" class="pin-digit" maxlength="1">
+                <input type="password" class="pin-digit" maxlength="1">
+                <input type="password" class="pin-digit" maxlength="1">
+                <input type="password" class="pin-digit" maxlength="1">
+                <input type="password" class="pin-digit" maxlength="1">
+                <input type="password" class="pin-digit" maxlength="1">
+            </div>
+            <div class="error-text" id="pinError">PIN salah! Coba lagi.</div>
+            <button class="btn-close" id="btnConfirmPin">Konfirmasi</button>
+            <button class="btn-close" style="background:#999; margin-left:10px;" id="btnCancelPin">Batal</button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-checkmark"></div>
+            <h2>Transaksi Berhasil!</h2>
+            <p>Pembayaran Anda telah berhasil diproses</p>
+            <div class="modal-details" id="modalDetails"></div>
+            <button class="btn-close" id="btnClose">Selesai</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2024 HasbyShop - Top Up Game Termurah & Terpercaya</p>
+    </div>
+
+    <script>
+        const CORRECT_PIN = "100813";
+        let selectedData = {
+            game: '', gameName: '', userId: '', nominal: '', diamonds: '', payment: ''
+        };
+
+        // Auto-focus PIN
+        document.querySelectorAll('.pin-digit').forEach((input, i, arr) => {
+            input.addEventListener('input', () => {
+                if (input.value && i < 5) arr[i + 1].focus();
+            });
+            input.addEventListener('keydown', e => {
+                if (e.key === 'Backspace' && !input.value && i > 0) arr[i - 1].focus();
+            });
+        });
+
+        // Game Selection
+        document.querySelectorAll('.game-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.game-item').forEach(i => i.classList.remove('selected'));
+                item.classList.add('selected');
+                selectedData.game = item.dataset.game;
+                selectedData.gameName = item.querySelector('.game-name').textContent;
+                updateSummary();
+            });
+        });
+
+        // User ID
+        document.getElementById('userId').addEventListener('input', e => {
+            selectedData.userId = e.target.value.trim();
+            updateSummary();
+        });
+
+        // Nominal
+        document.querySelectorAll('.nominal-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.nominal-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedData.nominal = card.dataset.nominal;
+                selectedData.diamonds = card.dataset.diamonds;
+                updateSummary();
+            });
+        });
+
+        // Payment
+        document.querySelectorAll('.payment-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedData.payment = card.querySelector('.payment-name').textContent;
+                updateSummary();
+            });
+        });
+
+        // Update Summary
+        function updateSummary() {
+            document.getElementById('summaryGame').textContent = selectedData.gameName || '-';
+            document.getElementById('summaryNominal').textContent = selectedData.diamonds ? `${selectedData.diamonds} Diamonds` : '-';
+            document.getElementById('summaryPayment').textContent = selectedData.payment || '-';
+            document.getElementById('summaryTotal').textContent = selectedData.nominal ? `Rp ${parseInt(selectedData.nominal).toLocaleString('id-ID')}` : 'Rp 0';
+
+            const ready = selectedData.game && selectedData.userId && selectedData.nominal && selectedData.payment;
+            document.getElementById('btnBuy').disabled = !ready;
+        }
+
+        // Buy Button → Open PIN Modal
+        document.getElementById('btnBuy').addEventListener('click', () => {
+            if (!document.getElementById('btnBuy').disabled) {
+                document.getElementById('pinModal').classList.add('show');
+                document.querySelectorAll('.pin-digit').forEach(d => d.value = '');
+                document.getElementById('pinError').style.display = 'none';
+                document.querySelector('.pin-digit').focus();
+            }
+        });
+
+        // Confirm PIN
+        document.getElementById('btnConfirmPin').addEventListener('click', () => {
+            const pin = Array.from(document.querySelectorAll('.pin-digit')).map(d => d.value).join('');
+            if (pin === CORRECT_PIN) {
+                document.getElementById('pinModal').classList.remove('show');
+                showSuccessModal();
+            } else {
+                document.getElementById('pinError').style.display = 'block';
+            }
+        });
+
+        // Cancel PIN
+        document.getElementById('btnCancelPin').addEventListener('click', () => {
+            document.getElementById('pinModal').classList.remove('show');
+        });
+
+        // Show Success
+        function showSuccessModal() {
+            const details = document.getElementById('modalDetails');
+            details.innerHTML = `
+                <div class="modal-detail-row"><span class="modal-detail-label">Game:</span><span class="modal-detail-value">${selectedData.gameName}</span></div>
+                <div class="modal-detail-row"><span class="modal-detail-label">User ID:</span><span class="modal-detail-value">${selectedData.userId}</span></div>
+                <div class="modal-detail-row"><span class="modal-detail-label">Nominal:</span><span class="modal-detail-value">${selectedData.diamonds} Diamonds</span></div>
+                <div class="modal-detail-row"><span class="modal-detail-label">Pembayaran:</span><span class="modal-detail-value">${selectedData.payment}</span></div>
+                <div class="modal-detail-row"><span class="modal-detail-label">Total:</span><span class="modal-detail-value">Rp ${parseInt(selectedData.nominal).toLocaleString('id-ID')}</span></div>
+            `;
+            document.getElementById('successModal').classList.add('show');
+        }
+
+        // Close Success & Reset
+        document.getElementById('btnClose').addEventListener('click', () => {
+            document.getElementById('successModal').classList.remove('show');
+            resetForm();
+        });
+
+        function resetForm() {
+            document.querySelectorAll('.game-item, .nominal-card, .payment-card').forEach(el => el.classList.remove('selected'));
+            document.getElementById('userId').value = '';
+            selectedData = { game: '', gameName: '', userId: '', nominal: '', diamonds: '', payment: '' };
+            updateSummary();
+        }
+
+        // Init
+        updateSummary();
+    </script>
+</body>
+  </html>
